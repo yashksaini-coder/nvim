@@ -1,6 +1,8 @@
 -- Highlights TODO/FIXME/HACK/NOTE/PERF/WARN and makes them searchable.
 -- ]t/[t jump between them; the two list keys mirror the existing split between
--- <leader>f* (telescope) and <leader>x* (trouble).
+-- <leader>f* (list) and <leader>x* (trouble).
+-- <leader>ft was TodoTelescope; snacks.picker ships no todo_comments source,
+-- so it is the plugin's own quickfix lister now -- no third-party dependency.
 return {
 	"folke/todo-comments.nvim",
 	event = { "BufReadPost", "BufNewFile" },
@@ -21,7 +23,7 @@ return {
 			end,
 			desc = "Prev todo comment",
 		},
-		{ "<leader>ft", "<cmd>TodoTelescope<cr>", desc = "Todo comments" },
+		{ "<leader>ft", "<cmd>TodoQuickFix<cr>", desc = "Todo comments (quickfix)" },
 		{ "<leader>xt", "<cmd>Trouble todo toggle<cr>", desc = "Todo comments (Trouble)" },
 	},
 }

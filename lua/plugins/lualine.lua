@@ -25,7 +25,6 @@ return {
 			"snacks_layout_box",
 			"snacks_picker_list",
 			"snacks_picker_input",
-			"TelescopePrompt",
 			"lazy",
 			"mason",
 			"help",

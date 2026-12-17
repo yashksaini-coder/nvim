@@ -29,7 +29,7 @@ local function history()
 		return
 	end
 	-- snacks.picker owns vim.ui.select in this config (picker.ui_select defaults true),
-	-- so this is already a fuzzy picker without hand-rolling a telescope one.
+	-- so this is already a fuzzy picker without hand-rolling one.
 	vim.ui.select(hist, { prompt = "Compile history" }, function(cmd)
 		if not cmd then
 			return

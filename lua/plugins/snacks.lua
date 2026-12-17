@@ -27,9 +27,9 @@ return {
 			preset = {
 				keys = {
 					{ icon = "󰉋 ", key = "e", desc = "File Explorer", action = ":lua Snacks.explorer()" },
-					{ icon = "󰈞 ", key = "f", desc = "Find Files", action = ":Telescope find_files" },
-					{ icon = "󰭎 ", key = "g", desc = "Live Grep", action = ":Telescope live_grep" },
-					{ icon = "󱋢 ", key = "r", desc = "Recent Files", action = ":Telescope oldfiles" },
+					{ icon = "󰈞 ", key = "f", desc = "Find Files", action = ":lua Snacks.picker.files()" },
+					{ icon = "󰭎 ", key = "g", desc = "Live Grep", action = ":lua Snacks.picker.grep()" },
+					{ icon = "󱋢 ", key = "r", desc = "Recent Files", action = ":lua Snacks.picker.recent()" },
 					{ icon = "󰋚 ", key = "p", desc = "Recent Projects", action = ":lua Snacks.picker.projects()" },
 					{ icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy" },
 					{ icon = "󰗼 ", key = "q", desc = "Quit", action = ":qa" },
@@ -117,6 +117,74 @@ return {
 				require("snacks").picker.projects()
 			end,
 			desc = "Recent Projects",
+		},
+		-- The <leader>f* set, moved off telescope. snacks.picker was already
+		-- enabled and already backing the explorer, so telescope +
+		-- telescope-fzf-native were a second fuzzy-finder doing the same work
+		-- with its own sorter to compile.
+		{
+			"<leader>ff",
+			function()
+				require("snacks").picker.files()
+			end,
+			desc = "Find files",
+		},
+		{
+			"<C-p>",
+			function()
+				require("snacks").picker.files()
+			end,
+			desc = "Find files",
+		},
+		{
+			"<leader>fr",
+			function()
+				require("snacks").picker.recent()
+			end,
+			desc = "Recent files",
+		},
+		{
+			"<leader>fR",
+			function()
+				require("snacks").picker.recent({ filter = { cwd = true } })
+			end,
+			desc = "Recent files (cwd)",
+		},
+		{
+			"<leader>fg",
+			function()
+				require("snacks").picker.grep()
+			end,
+			desc = "Live grep",
+		},
+		{
+			"<leader>fs",
+			function()
+				require("snacks").picker.grep_word()
+			end,
+			desc = "Grep string",
+			mode = { "n", "x" },
+		},
+		{
+			"<leader>fb",
+			function()
+				require("snacks").picker.buffers()
+			end,
+			desc = "Buffers",
+		},
+		{
+			"<leader>fh",
+			function()
+				require("snacks").picker.help()
+			end,
+			desc = "Help tags",
+		},
+		{
+			"<leader>fd",
+			function()
+				require("snacks").picker.diagnostics()
+			end,
+			desc = "Diagnostics",
 		},
 		-- Terminal. The built-in `:terminal` version of these keys lived in
 		-- config/keymaps/terminal.lua until 21f98e0 reverted it; snacks replaces

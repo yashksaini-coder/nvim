@@ -10,7 +10,7 @@ Personal Neovim config. Lua, [lazy.nvim](https://github.com/folke/lazy.nvim), Ne
 
 **UI** — `barbar` (buffer tabs), `lualine` (statusline + winbar), `which-key` (popup), `snacks.nvim` (indent guides, dashboard, bigfile/quickfile — image rendering is explicitly off), `lspkind` (completion icons), `nvim-web-devicons` (the one icon set).
 
-**Files & search** — `telescope.nvim` with `fzf-native`. File explorer is `snacks.explorer` — bound to `<leader>e`. `todo-comments` for TODO/FIXME, `grug-far` for project-wide find-and-replace on `<leader>fS`.
+**Files & search** — `snacks.picker` on `<leader>f*` (files, grep, buffers, help, diagnostics, recent) and `<C-p>`. File explorer is `snacks.explorer` — bound to `<leader>e`. `todo-comments` for TODO/FIXME, `grug-far` for project-wide find-and-replace on `<leader>fS`.
 
 **LSP / diagnostics** — `mason` + `mason-tool-installer`, `nvim-lspconfig`, `conform.nvim` for formatting, `trouble.nvim` for the diagnostic panel, `lazydev.nvim` so `lua_ls` understands this config. Servers are only enabled when their binary is actually on `$PATH` (see `lua/plugins/lsp.lua`); per-server settings live in `lua/lsps/`.
 
