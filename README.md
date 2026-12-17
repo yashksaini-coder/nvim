@@ -6,7 +6,7 @@ Personal Neovim config. Lua, [lazy.nvim](https://github.com/folke/lazy.nvim), Ne
 
 ## What's inside
 
-**Editing** — `nvim-cmp` completion (`LuaSnip` expands LSP snippets and carries the C/C++ starters — `<leader>ic` / `<leader>iC`, or the `cp` snippet), `autopairs`, `autotag` for JSX/HTML, `mini.surround` on `gs`, `mini.ai` text objects (`af`/`if`, `ac`/`ic`), `flash.nvim` for `s`-jumps. Commenting is Neovim's built-in `gc` — it reads `commentstring` from treesitter metadata, so JSX comments come out right without a plugin.
+**Editing** — `nvim-cmp` completion (`LuaSnip` expands LSP snippets and carries the C/C++ starters — `<leader>ic` / `<leader>iC`, or the `cp` snippet), `autopairs`, `autotag` for JSX/HTML, `mini.surround` on `gs`, `flash.nvim` for `s`-jumps. Commenting is Neovim's built-in `gc` — it reads `commentstring` from treesitter metadata, so JSX comments come out right without a plugin.
 
 **UI** — `barbar` (buffer tabs), `lualine` (statusline + winbar), `which-key` (popup), `noice` + `nvim-notify` (cmdline & notifications), `snacks.nvim` (indent guides, dashboard, bigfile/quickfile — image rendering is explicitly off), `lspkind` (completion icons), `mini.icons` (icon set).
 
@@ -14,9 +14,9 @@ Personal Neovim config. Lua, [lazy.nvim](https://github.com/folke/lazy.nvim), Ne
 
 **LSP / diagnostics** — `mason` + `mason-tool-installer`, `nvim-lspconfig`, `conform.nvim` for formatting, `trouble.nvim` for the diagnostic panel, `lazydev.nvim` so `lua_ls` understands this config. Servers are only enabled when their binary is actually on `$PATH` (see `lua/plugins/lsp.lua`); per-server settings live in `lua/lsps/`.
 
-**Git** — `gitsigns.nvim` for hunks and blame, `lazygit` in a floating window via `<leader>gg` (snacks), `diffview.nvim` for a changed-files panel with per-file line counts (`<leader>gv`), `octo.nvim` for GitHub issues and PR review without leaving the editor (`<leader>go` — needs the `gh` CLI, authenticated).
+**Git** — `gitsigns.nvim` for hunks, blame and staging (`<leader>h*`), plus `lazygit` in a floating window via `<leader>gg` (snacks). Nothing else: diff panels and GitHub review live in the terminal.
 
-**Rust** — `rustaceanvim` drives rust-analyzer (clippy on save, `allFeatures`, inlay hints, `<leader>rr` runnables), `crates.nvim` for the `Cargo.toml` UI, and a two-key `ferris.nvim` for the memory-layout and item-tree views rustaceanvim does not implement.
+**Rust** — `rustaceanvim` drives rust-analyzer (clippy on save, `allFeatures`, inlay hints, `<leader>rr` runnables) and `crates.nvim` for the `Cargo.toml` UI.
 
 **Languages** — `nvim-treesitter` on the `main` branch (the v1.0 rewrite — highlighting, indent and selection are Neovim's own features now; see the header comment in `lua/plugins/treesitter.lua`), `render-markdown.nvim`.
 
@@ -81,4 +81,3 @@ The Makefile puts `~/.luarocks/bin` ahead of Mason's on `PATH`, so either choice
 - **Clipboard** — `y` goes to the system clipboard, `d`/`x`/`c` do not. Vim's delete operators are *cut*: they have always written to the unnamed register, so the old `clipboard = "unnamedplus"` meant every `dd` overwrote whatever you had copied from the browser. `lua/config/clipboard.lua` unsets that and mirrors yanks outward on `TextYankPost` instead, which keeps `dd` then `p` working. Pasting *from* another app is `<leader>p`, since plain `p` is the unnamed register again.
 - **Cord (Discord RP)** — needs the *native* Discord app (or Vesktop). Doesn't work with the browser/PWA Discord that Omarchy installs by default.
 - **Treesitter** — on `main` (the v1.0 rewrite; `master` is archived). Parsers *and* queries install together under `~/.local/share/nvim/site/`, which is what stops them drifting apart — a stale parser paired with newer queries dies with `Invalid node type "..."` on every file open. Feature modules are gone: highlight, indent and selection are Neovim's own, wired up in `lua/plugins/treesitter.lua`.
-- **Diffview vs Octo** — both draw a "changed files" panel with line counts, and neither substitutes for the other. `diffview` reads the local working tree, index, or any git rev, and needs no network; `octo` reads a GitHub PR over the `gh` CLI. Octo renders the diffstat as a *bar*, diffview as numeric `+N, -M`. Inside a diffview panel, `i` toggles list/tree and `<tab>`/`<s-tab>` cycle files.

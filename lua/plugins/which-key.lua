@@ -70,7 +70,7 @@ return {
 				{ "<leader>mq", desc = "Compile errors to quickfix" },
 				{ "<leader>mx", desc = "Run last build (no rebuild)" },
 
-				-- Rust (rustaceanvim; rM/rI are ferris)
+				-- Rust (rustaceanvim)
 				{ "<leader>rr", desc = "Runnables" },
 				{ "<leader>rR", desc = "Re-run last runnable" },
 				{ "<leader>rE", desc = "Explain error" },
@@ -131,15 +131,6 @@ return {
 				{ "grt", desc = "Goto type definition" },
 				{ "grx", desc = "Run codelens" },
 				{ "gO", desc = "Document symbols" },
-
-				-- Diffs (diffview) / GitHub (octo)
-				{ "<leader>gv", desc = "Diffview: changed files" },
-				{ "<leader>gV", desc = "Diffview: close" },
-				{ "<leader>gh", desc = "Diffview: repo history" },
-				{ "<leader>gf", desc = "Diffview: current file history" },
-				{ "<leader>go", desc = "Octo: command palette" },
-				{ "<leader>gp", desc = "Octo: pull requests" },
-				{ "<leader>gi", desc = "Octo: issues" },
 
 				-- Lazy plugin manager
 				{ "<leader>ll", desc = "Open Lazy" },
