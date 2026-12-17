@@ -23,7 +23,6 @@ return {
 				{ "<leader>k", group = "man" },
 				{ "<leader>l", group = "lazy" },
 				{ "<leader>m", group = "markdown/compile" },
-				{ "<leader>n", group = "noice" },
 				{ "<leader>q", desc = "Quit all" },
 				{ "<leader>p", desc = "Paste from clipboard" },
 				{ "<leader>P", desc = "Paste from clipboard (before)" },
@@ -163,14 +162,6 @@ return {
 				{ "<leader>xt", desc = "Todo comments (Trouble)" },
 				{ "<leader>xd", desc = "Show line diagnostics" },
 				{ "<leader>xv", desc = "Toggle inline virtual diagnostic" },
-
-				-- Noice
-				{ "<leader>nh", desc = "Noice history" },
-				{ "<leader>nl", desc = "Noice last message" },
-				{ "<leader>ne", desc = "Noice errors" },
-				{ "<leader>nd", desc = "Dismiss notifications" },
-				{ "<leader>np", desc = "Noice picker" },
-				{ "<leader>ns", desc = "Noice stats" },
 
 				-- Navigation
 				{ "[", group = "prev" },
